@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HUNTRIX · Valentina cumple 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #ff7eb3, #a855f7, #6d28d9, #ec4899);
+      background-size: 300% 300%;
+      animation: gradientBG 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Fondo de estrellas flotantes */
+    .stars-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 16px;
+      animation: twinkle linear infinite;
+      text-shadow: 0 0 8px #fff, 0 0 14px #ff4db8;
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.4; }
+      50% { transform: scale(1.3) rotate(180deg); opacity: 1; }
+    }
+
+    /* Pantalla de bienvenida (Sobre interactivo) */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #7e22ce 0%, #2e1065 100%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    #intro-overlay.hidden {
+      opacity: 0;
+      transform: scale(1.1);
+      pointer-events: none;
+    }
+    .intro-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+    .intro-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, #ffd6f0, #fff, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 77, 184, 0.9));
+      margin-bottom: 10px;
+    }
+    .intro-sub {
+      font-size: 1.35rem;
+      color: #fde68a;
+      margin-bottom: 32px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+    .open-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #ff3cac, #784ba0, #2b86c5);
+      background-size: 200% 200%;
+      border: 3px solid #fff;
+      padding: 16px 36px;
+      border-radius: 99px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 60, 172, 0.8);
+      animation: pulseBtn 1.6s infinite;
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 60, 172, 0.7); }
+      50% { transform: scale(1.07); box-shadow: 0 0 35px rgba(255, 255, 255, 0.95); }
+    }
+
+    /* Tarjeta principal */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 32px;
+      padding: 20px 18px 24px;
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 24px 60px rgba(40, 5, 70, 0.55), inset 0 0 24px rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+
+    /* Banda superior brillante */
+    .vip-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff3cac, #9b4dff);
+      padding: 5px 14px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.6);
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(255, 60, 172, 0.45);
+    }
+
+    .logo-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #fff;
+      text-shadow: 0 0 12px #ff4db8, 0 0 28px #a855f7, 0 4px 8px rgba(0,0,0,0.3);
+      margin-bottom: 8px;
+    }
+
+    /* Marco holográfico de las Hunters */
+    .hero-frame {
+      position: relative;
+      padding: 6px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #ffe600, #ff4db8, #5ce1e6, #a855f7);
+      background-size: 300% 300%;
+      animation: gradientBG 5s ease infinite, float 3.4s ease-in-out infinite;
+      box-shadow: 0 16px 32px rgba(45, 5, 75, 0.55);
+      margin: 6px 0 14px;
+    }
+    .hero-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 21px;
+      background: rgba(255,255,255,0.1);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
+      50% { transform: translateY(-10px) rotate(0.5deg); }
+    }
+
+    /* Nombre y edad */
+    .birthday-block {
+      margin: 6px 0 14px;
+    }
+    .birthday-name {
+      font-size: 2.9rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 4px 14px rgba(80, 10, 120, 0.65), 0 0 18px rgba(255, 77, 184, 0.7);
+    }
+    .age-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #ffe4f6;
+    }
+    .age-badge {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 54px;
+      height: 54px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #5b107a;
+      background: radial-gradient(circle, #fff8b0, #facc15);
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.9);
+      animation: bounceBadge 2s infinite;
+    }
+    @keyframes bounceBadge {
+      0%, 100% { transform: scale(1) rotate(-4deg); }
+      50% { transform: scale(1.1) rotate(4deg); }
+    }
+
+    /* Cuenta regresiva */
+    .countdown-label {
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .time-box {
+      background: rgba(45, 10, 75, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 16px;
+      padding: 10px 4px;
+      box-shadow: inset 0 0 10px rgba(255, 77, 184, 0.25);
+    }
+    .time-box span {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .time-box small {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #f9a8d4;
+    }
+
+    /* Tarjetas de Fecha y Lugar */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .info-card {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px;
+      padding: 12px 10px;
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+    .info-icon { font-size: 1.4rem; margin-bottom: 4px; display: block; }
+    .info-card strong { display: block; color: #fde68a; font-size: 1.02rem; margin-bottom: 2px; }
+
+    /* Botones principales */
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 10px;
+      border-radius: 99px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: shine 2.8s infinite;
+    }
+    @keyframes shine {
+      0% { left: -100%; }
+      60%, 100% { left: 150%; }
+    }
+    .btn-wa { background: linear-gradient(135deg, #22c55e, #15803d); }
+    .btn-map { background: linear-gradient(135deg, #ff3cac, #784ba0); }
+
+    .btn-cal {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 99px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px dashed rgba(255, 255, 255, 0.7);
+      transition: background 0.2s;
+    }
+    .btn-cal:active { background: rgba(255, 255, 255, 0.3); }
+
+    .footer-msg {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #fde68a;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Botón flotante de música */
+    .music-btn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: linear-gradient(135deg, #ff3cac, #9b4dff);
+      color: #fff;
+      font-size: 1.35rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      z-index: 99;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .music-btn.playing {
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Confeti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -12px;
+      pointer-events: none;
+      z-index: 150;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(112vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Estrellas de fondo -->
+  <div class="stars-bg" id="starsBg"></div>
+
+  <!-- Pantalla de bienvenida -->
+  <div id="intro-overlay">
+    <div class="intro-badge">★ INVITACIÓN VIP ★</div>
+    <div class="intro-title">HUNTRIX</div>
+    <div class="intro-sub">¡Estás invitado a la fiesta de Valentina!</div>
+    <button class="open-btn" onclick="openInvitation()">✨ ABRIR INVITACIÓN ✨</button>
+  </div>
+
+  <!-- Invitación principal -->
+  <div class="card" onclick="burstConfetti()">
+    <div class="vip-pill">⚡ Misión de Cumpleaños ⚡</div>
+    <div class="logo-title">HUNTRIX</div>
+
+    <!-- ===== AQUÍ VA TU IMAGEN DE LAS HUNTERS ===== -->
+    <div class="hero-frame">
+      <img src="hunters.jpg" alt="Hunters" />
+    </div>
+    <!-- ============================================ -->
+
+    <div class="birthday-block">
+      <div class="birthday-name">Valentina</div>
+      <div class="age-row">
+        <span>cumple</span>
+        <span class="age-badge">7</span>
+        <span>años</span>
+      </div>
+    </div>
+
+    <div class="countdown-label">⏳ ¡Falta muy poco!</div>
+    <div class="countdown">
+      <div class="time-box"><span id="days">0</span><small>Días</small></div>
+      <div class="time-box"><span id="hours">0</span><small>Hrs</small></div>
+      <div class="time-box"><span id="mins">0</span><small>Min</small></div>
+      <div class="time-box"><span id="secs">0</span><small>Seg</small></div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="info-icon">📅</span>
+        <strong>Domingo</strong>
+        3 de enero 2027<br />1:00 pm
+      </div>
+      <div class="info-card">
+        <span class="info-icon">📍</span>
+        <strong>Pekes Club</strong>
+        Av. Del Ejército 280<br />Plaza la Loma
+      </div>
+    </div>
+
+    <div class="buttons">
+      <a class="btn btn-wa" href="https://wa.me/523112501817?text=Hola,%20confirmo%20mi%20asistencia%20al%20cumpleaños%20de%20Valentina%20🎉" target="_blank" rel="noopener">
+        💬 CONFIRMAR
+      </a>
+      <a class="btn btn-map" href="https://maps.app.goo.gl/sPhvoqjNnwtC3kWp6" target="_blank" rel="noopener">
+        🗺️ UBICACIÓN
+      </a>
+    </div>
+
+    <a class="btn-cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumplea%C3%B1os+de+Valentina+(HUNTRIX)&dates=20270103T200000Z/20270103T230000Z&details=%C2%A1Ven+a+celebrar+los+7+a%C3%B1os+de+Valentina!&location=Pekes+Club,+Av.+Del+Ejercito+280,+Plaza+la+Loma" target="_blank" rel="noopener">
+      🗓️ Agendar en Google Calendar
+    </a>
+
+    <div class="footer-msg">¡Toca la pantalla para lanzar confeti! ✨</div>
+  </div>
+
+  <!-- Botón de música -->
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic(event)" title="Música">🎵</button>
+
+  <script>
+    // Crear estrellas de fondo
+    const starsBg = document.getElementById("starsBg");
+    const starSymbols = ["✦", "★", "✨", "✧"];
+    for (let i = 0; i < 28; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      s.innerText = starSymbols[Math.floor(Math.random() * starSymbols.length)];
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.fontSize = (Math.random() * 14 + 10) + "px";
+      s.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      s.style.animationDelay = (Math.random() * 2) + "s";
+      starsBg.appendChild(s);
+    }
+
+    // Abrir invitación
+    function openInvitation() {
+      document.getElementById("intro-overlay").classList.add("hidden");
+      burstConfetti();
+      setTimeout(burstConfetti, 450);
+      if (!isPlaying) startMusic();
+    }
+
+    // Cuenta regresiva
+    const targetDate = new Date("2027-01-03T13:00:00").getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById("days").innerText = "0";
+        document.getElementById("hours").innerText = "0";
+        document.getElementById("mins").innerText = "0";
+        document.getElementById("secs").innerText = "0";
+        return;
+      }
+      document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById("mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById("secs").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Confeti
+    function burstConfetti() {
+      const colors = ["#ff3cac", "#ffe600", "#5ce1e6", "#a855f7", "#ffffff", "#fb7185"];
+      for (let i = 0; i < 32; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+        c.style.width = (Math.random() * 8 + 6) + "px";
+        c.style.height = (Math.random() * 8 + 6) + "px";
+        c.style.animationDuration = (Math.random() * 2 + 2.2) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4500);
+      }
+    }
+    setInterval(burstConfetti, 6000);
+
+    // Música estilo pop / synth animado con Web Audio API
+    let audioCtx, isPlaying = false, musicInterval;
+    function startMusic() {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const melody = [
+        523.25, 659.25, 783.99, 659.25,
+        880.00, 783.99, 659.25, 587.33,
+        523.25, 659.25, 783.99, 1046.50,
+        880.00, 783.99, 659.25, 783.99
+      ];
+      let i = 0;
+      musicInterval = setInterval(() => {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = i % 2 === 0 ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(melody[i % melody.length], now);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.32);
+        i++;
+      }, 280);
+      const btn = document.getElementById("musicBtn");
+      btn.innerText = "🎶";
+      btn.classList.add("playing");
+      isPlaying = true;
+    }
+
+    function stopMusic() {
+      clearInterval(musicInterval);
+      const btn = document.getElementById("musicBtn");
+      btn.innerText = "🔇";
+      btn.classList.remove("playing");
+      isPlaying = false;
+    }
+
+    function toggleMusic(e) {
+      e.stopPropagation();
+      if (isPlaying) stopMusic();
+      else startMusic();
+    }
+  </script>
+</body>
+</html>
